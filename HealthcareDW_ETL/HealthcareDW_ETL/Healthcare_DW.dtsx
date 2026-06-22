@@ -1,0 +1,2025 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/7/2025 10:29:11 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-N2GNT2CG"
+  DTS:CreatorName="LAPTOP-N2GNT2CG\User"
+  DTS:DTSID="{82E0CBAC-6960-418C-AA61-86A2905FA2C7}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Healthcare_DW"
+  DTS:PackageType="5"
+  DTS:VersionBuild="18"
+  DTS:VersionGUID="{A4096C4A-8C8F-45E7-965C-069948F89870}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{0E198CCD-2F55-4C59-B600-5C1792A0B4F4}"
+      DTS:ObjectName="LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=LAPTOP-N2GNT2CG\SQLEXPRESS;Initial Catalog=HealthCare_DW;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Healthcare_DW-{0E198CCD-2F55-4C59-B600-5C1792A0B4F4}LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A33A92F6-E25C-4780-AC94-345AD62FBECF}"
+      DTS:ObjectName="LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=LAPTOP-N2GNT2CG\SQLEXPRESS;Initial Catalog=HealthCare_Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Healthcare_DW-{A33A92F6-E25C-4780-AC94-345AD62FBECF}LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Dim doctor"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{16BE0A95-4045-488B-A2A7-82D270F20123}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim doctor"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dim medical procedure"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{044A3245-3724-4F46-84B8-DDF1C05B7F1A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim medical procedure"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DimPatient"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{76E93C73-EDAA-4BF4-B5D7-8B31C10D44B3}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DimPatient"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load DimPatient\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimPatient]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimPatient\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PatientID]"
+                      cachedDataType="numeric"
+                      cachedName="PatientID"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientID]"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[PatientID]" />
+                    <inputColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FirstName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="FirstName"
+                      externalMetadataColumnId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstName]" />
+                    <inputColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LastName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="LastName"
+                      externalMetadataColumnId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastName]" />
+                    <inputColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Email]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Email"
+                      externalMetadataColumnId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientKey]"
+                      dataType="i4"
+                      name="PatientKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientID]"
+                      dataType="numeric"
+                      name="PatientID"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                      dataType="wstr"
+                      length="50"
+                      name="FirstName" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                      dataType="wstr"
+                      length="50"
+                      name="LastName" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      dataType="wstr"
+                      length="50"
+                      name="Email" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimPatient\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimPatient\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimPatient\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimPatient\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StgPatient]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimPatient\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging]"
+                  connectionManagerRefId="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[PatientID]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PatientID]"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[PatientID]"
+                      name="PatientID"
+                      precision="18"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FirstName]"
+                      length="50"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstName]"
+                      name="FirstName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastName]"
+                      length="50"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastName]"
+                      name="LastName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      length="50"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]"
+                      name="Email"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PatientID]"
+                      dataType="numeric"
+                      name="PatientID"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FirstName]"
+                      dataType="wstr"
+                      length="50"
+                      name="FirstName" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastName]"
+                      dataType="wstr"
+                      length="50"
+                      name="LastName" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      dataType="wstr"
+                      length="50"
+                      name="Email" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PatientID]"
+                      dataType="numeric"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PatientID]"
+                      name="PatientID"
+                      precision="18" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FirstName]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FirstName]"
+                      name="FirstName" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastName]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastName]"
+                      name="LastName" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      name="Email" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load DimPatient.Paths[OLE DB Source Output]"
+              endId="Package\Load DimPatient\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load DimPatient\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load FactAppointmentBilling"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{5E16E775-7988-416B-AE23-E80B576D2146}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load FactAppointmentBilling"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load FactAppointmentBilling\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DimPatient]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DimPatient]) [refTable]
+where [refTable].[PatientID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="PatientKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="PatientID" dataType="DT_NUMERIC" length="0" precision="18" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FirstName" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="LastName" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Email" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[PatientID (1)]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactAppointmentBilling\Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactAppointmentBilling\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Lookup.Inputs[Lookup Input].Columns[PatientID (1)]"
+                      cachedDataType="numeric"
+                      cachedName="PatientID (1)"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[PatientID (1)]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">PatientID</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactAppointmentBilling\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup Match Output].Columns[PatientKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup Match Output].Columns[PatientKey]"
+                      name="PatientKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">PatientKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactAppointmentBilling\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactAppointmentBilling\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactAppointmentBilling\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactAppointmentBilling\Merge Join"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combine two sorted data flows into one using the FULL, LEFT, or INNER join. We recommend this transformation when data flows can be sorted at their sources."
+              name="Merge Join"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of join to perform."
+                  name="JoinType"
+                  typeConverter="JoinType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of columns in the ordering key."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the null values are treated as equal values."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates the requested maximum buffers per input before blocking."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Left Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[PatientID]"
+                      cachedDataType="numeric"
+                      cachedName="PatientID"
+                      cachedPrecision="18"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[PatientID]" />
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[AppointmentID]"
+                      cachedDataType="numeric"
+                      cachedName="AppointmentID"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[AppointmentID]" />
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[Date]"
+                      cachedDataType="dbDate"
+                      cachedName="Date"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[Date]" />
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[Time]"
+                      cachedDataType="dbTime2"
+                      cachedName="Time"
+                      cachedScale="3"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[Time]" />
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[DoctorID]"
+                      cachedDataType="numeric"
+                      cachedName="DoctorID"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[DoctorID]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Right Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input].Columns[PatientID]"
+                      cachedDataType="numeric"
+                      cachedName="PatientID"
+                      cachedPrecision="18"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[PatientID]" />
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input].Columns[InvoiceID]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="InvoiceID"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[InvoiceID]" />
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input].Columns[Items]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Items"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[Items]" />
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input].Columns[Amount]"
+                      cachedDataType="numeric"
+                      cachedName="Amount"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[Amount]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output]"
+                  isSorted="true"
+                  name="Merge Join Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[PatientID (1)]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[PatientID (1)]"
+                      name="PatientID (1)"
+                      precision="18">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input].Columns[PatientID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[AppointmentID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[AppointmentID]"
+                      name="AppointmentID"
+                      precision="18">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[AppointmentID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[Date]"
+                      dataType="dbDate"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[Date]"
+                      name="Date">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[Date]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[Time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[Time]"
+                      name="Time"
+                      scale="3">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[Time]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[InvoiceID]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[InvoiceID]"
+                      name="InvoiceID">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input].Columns[InvoiceID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[Items]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[Items]"
+                      name="Items">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input].Columns[Items]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[Amount]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[Amount]"
+                      name="Amount"
+                      precision="18">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input].Columns[Amount]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[DoctorID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[DoctorID]"
+                      name="DoctorID"
+                      precision="18">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[DoctorID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[PatientID (2)]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output].Columns[PatientID (2)]"
+                      name="PatientID (2)"
+                      precision="18"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input].Columns[PatientID]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactAppointmentBilling\Sorted_Appointment"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sorted_Appointment"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Inputs[Sort Input].Columns[AppointmentID]"
+                      cachedDataType="numeric"
+                      cachedName="AppointmentID"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[AppointmentID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Inputs[Sort Input].Columns[Date]"
+                      cachedDataType="dbDate"
+                      cachedName="Date"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[Date]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Inputs[Sort Input].Columns[Time]"
+                      cachedDataType="dbTime2"
+                      cachedName="Time"
+                      cachedScale="3"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[Time]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Inputs[Sort Input].Columns[PatientID]"
+                      cachedDataType="numeric"
+                      cachedName="PatientID"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[PatientID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Inputs[Sort Input].Columns[DoctorID]"
+                      cachedDataType="numeric"
+                      cachedName="DoctorID"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[DoctorID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[AppointmentID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[AppointmentID]"
+                      name="AppointmentID"
+                      precision="18">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[AppointmentID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[Date]"
+                      dataType="dbDate"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[Date]"
+                      name="Date">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[Date]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[Time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[Time]"
+                      name="Time"
+                      scale="3">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[Time]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[PatientID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[PatientID]"
+                      name="PatientID"
+                      precision="18"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[PatientID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[DoctorID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output].Columns[DoctorID]"
+                      name="DoctorID"
+                      precision="18">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[DoctorID]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactAppointmentBilling\Sorted_Billing"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sorted_Billing"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Load FactAppointmentBilling\Sorted_Billing.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Billing.Inputs[Sort Input].Columns[InvoiceID]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="InvoiceID"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[InvoiceID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Billing.Inputs[Sort Input].Columns[PatientID]"
+                      cachedDataType="numeric"
+                      cachedName="PatientID"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[PatientID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Billing.Inputs[Sort Input].Columns[Items]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Items"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[Items]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Billing.Inputs[Sort Input].Columns[Amount]"
+                      cachedDataType="numeric"
+                      cachedName="Amount"
+                      cachedPrecision="18"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[Amount]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[InvoiceID]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[InvoiceID]"
+                      name="InvoiceID">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[InvoiceID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[PatientID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[PatientID]"
+                      name="PatientID"
+                      precision="18"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[PatientID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[Items]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[Items]"
+                      name="Items">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[Items]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[Amount]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output].Columns[Amount]"
+                      name="Amount"
+                      precision="18">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[Amount]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactAppointmentBilling\Src_Appointment"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Src_Appointment"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StgAppointment]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT AppointmentID, PatientID, DoctorID, Date, Time FROM StgAppointment;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactAppointmentBilling\Src_Appointment.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging]"
+                  connectionManagerRefId="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[AppointmentID]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[AppointmentID]"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[AppointmentID]"
+                      name="AppointmentID"
+                      precision="18"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[Date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[Date]"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[Date]"
+                      name="Date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[Time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[Time]"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[Time]"
+                      name="Time"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[PatientID]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[PatientID]"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[PatientID]"
+                      name="PatientID"
+                      precision="18"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[DoctorID]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[DoctorID]"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].Columns[DoctorID]"
+                      name="DoctorID"
+                      precision="18"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[AppointmentID]"
+                      dataType="numeric"
+                      name="AppointmentID"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[Date]"
+                      dataType="dbDate"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[Time]"
+                      dataType="dbTime2"
+                      name="Time"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[PatientID]"
+                      dataType="numeric"
+                      name="PatientID"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output].ExternalColumns[DoctorID]"
+                      dataType="numeric"
+                      name="DoctorID"
+                      precision="18" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[AppointmentID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[AppointmentID]"
+                      name="AppointmentID"
+                      precision="18" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[Date]"
+                      dataType="dbDate"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[Date]"
+                      name="Date" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[Time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[Time]"
+                      name="Time"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[PatientID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[PatientID]"
+                      name="PatientID"
+                      precision="18" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[DoctorID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[DoctorID]"
+                      name="DoctorID"
+                      precision="18" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactAppointmentBilling\Src_Billing"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Src_Billing"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StgBilling]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT InvoiceID, PatientID, Items, Amount FROM StgBilling;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactAppointmentBilling\Src_Billing.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging]"
+                  connectionManagerRefId="Package.ConnectionManagers[LAPTOP-N2GNT2CG\SQLEXPRESS.HealthCare_Staging]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[InvoiceID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].ExternalColumns[InvoiceID]"
+                      length="50"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[InvoiceID]"
+                      name="InvoiceID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[PatientID]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].ExternalColumns[PatientID]"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[PatientID]"
+                      name="PatientID"
+                      precision="18"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[Items]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].ExternalColumns[Items]"
+                      length="50"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[Items]"
+                      name="Items"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[Amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].ExternalColumns[Amount]"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].Columns[Amount]"
+                      name="Amount"
+                      precision="18"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].ExternalColumns[InvoiceID]"
+                      dataType="wstr"
+                      length="50"
+                      name="InvoiceID" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].ExternalColumns[PatientID]"
+                      dataType="numeric"
+                      name="PatientID"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].ExternalColumns[Items]"
+                      dataType="wstr"
+                      length="50"
+                      name="Items" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output].ExternalColumns[Amount]"
+                      dataType="numeric"
+                      name="Amount"
+                      precision="18" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[InvoiceID]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[InvoiceID]"
+                      name="InvoiceID" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[PatientID]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[PatientID]"
+                      name="PatientID"
+                      precision="18" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[Items]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[Items]"
+                      name="Items" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[Amount]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[Amount]"
+                      name="Amount"
+                      precision="18" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load FactAppointmentBilling.Paths[Merge Join Output]"
+              endId="Package\Load FactAppointmentBilling\Lookup.Inputs[Lookup Input]"
+              name="Merge Join Output"
+              startId="Package\Load FactAppointmentBilling\Merge Join.Outputs[Merge Join Output]" />
+            <path
+              refId="Package\Load FactAppointmentBilling.Paths[OLE DB Source Output]"
+              endId="Package\Load FactAppointmentBilling\Sorted_Appointment.Inputs[Sort Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load FactAppointmentBilling\Src_Appointment.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load FactAppointmentBilling.Paths[OLE DB Source Output1]"
+              endId="Package\Load FactAppointmentBilling\Sorted_Billing.Inputs[Sort Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load FactAppointmentBilling\Src_Billing.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load FactAppointmentBilling.Paths[Sort Output]"
+              endId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Left Input]"
+              name="Sort Output"
+              startId="Package\Load FactAppointmentBilling\Sorted_Appointment.Outputs[Sort Output]" />
+            <path
+              refId="Package\Load FactAppointmentBilling.Paths[Sort Output1]"
+              endId="Package\Load FactAppointmentBilling\Merge Join.Inputs[Merge Join Right Input]"
+              name="Sort Output"
+              startId="Package\Load FactAppointmentBilling\Sorted_Billing.Outputs[Sort Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CFC8EB86-5B41-4CFD-87AD-350170220CC9}"
+      DTS:From="Package\Load DimPatient"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load FactAppointmentBilling" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{A71EEA44-BA67-4AAF-82FC-42E1BA19871A}"
+      DTS:From="Package\Dim doctor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load DimPatient" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{534A312E-52BC-419A-AB07-1DDBFA073B40}"
+      DTS:From="Package\Dim medical procedure"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Dim doctor" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Load DimPatient"
+          TopLeft="229.285714773803,207.99999981768" />
+        <NodeLayout
+          Size="211.2,41.6"
+          Id="Package\Load FactAppointmentBilling"
+          TopLeft="213.452363856509,278.709803540326" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="306.885714773803,249.59999981768">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.166649082706,29.1098037226461"
+              Start="0,0"
+              End="12.166649082706,21.6098037226461">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.554901861323" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.554901861323"
+                    Point2="0,14.554901861323"
+                    Point3="4,14.554901861323" />
+                  <mssgle:LineSegment
+                    End="8.16664908270604,14.554901861323" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.16664908270604,14.554901861323"
+                    Point2="12.166649082706,14.554901861323"
+                    Point3="12.166649082706,18.554901861323" />
+                  <mssgle:LineSegment
+                    End="12.166649082706,21.6098037226461" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="130.4,41.6"
+          Id="Package\Dim doctor"
+          TopLeft="223.571429047353,120.599999920235" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="288.771429047353,162.199999920235">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.1142857264496,45.7999998974449"
+              Start="0,0"
+              End="18.1142857264496,38.2999998974449">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.8999999487225" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.8999999487225"
+                    Point2="0,22.8999999487225"
+                    Point3="4,22.8999999487225" />
+                  <mssgle:LineSegment
+                    End="14.1142857264496,22.8999999487225" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.1142857264496,22.8999999487225"
+                    Point2="18.1142857264496,22.8999999487225"
+                    Point3="18.1142857264496,26.8999999487225" />
+                  <mssgle:LineSegment
+                    End="18.1142857264496,38.2999998974449" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="187.2,41.6"
+          Id="Package\Dim medical procedure"
+          TopLeft="212.85714331026,43.3647058702877" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="306.45714331026,84.9647058702876">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-17.6857142629063,35.6352940499473"
+              Start="0,0"
+              End="-17.6857142629063,28.1352940499473">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.8176470249737" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.8176470249737"
+                    Point2="0,17.8176470249737"
+                    Point3="-4,17.8176470249737" />
+                  <mssgle:LineSegment
+                    End="-13.6857142629063,17.8176470249737" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-13.6857142629063,17.8176470249737"
+                    Point2="-17.6857142629063,17.8176470249737"
+                    Point3="-17.6857142629063,21.8176470249737" />
+                  <mssgle:LineSegment
+                    End="-17.6857142629063,28.1352940499473" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load DimPatient">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Load DimPatient\OLE DB Source"
+          TopLeft="238.571429079285,42.8235293742282" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load DimPatient\OLE DB Destination"
+          TopLeft="230.714286205416,162.117646916721" />
+        <EdgeLayout
+          Id="Package\Load DimPatient.Paths[OLE DB Source Output]"
+          TopLeft="314.64285764235,84.4235293742282">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,77.694117542493"
+              Start="0,0"
+              End="0,70.194117542493">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,70.194117542493" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimPatient\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimPatient\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load FactAppointmentBilling">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\Load FactAppointmentBilling\Src_Appointment"
+          TopLeft="164.166657696996,64.1333328873582" />
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Load FactAppointmentBilling\Sorted_Appointment"
+          TopLeft="144.761896365895,143.866665666236" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Load FactAppointmentBilling\Merge Join"
+          TopLeft="284.166651140485,216.666665159994" />
+        <NodeLayout
+          Size="142.4,41.6"
+          Id="Package\Load FactAppointmentBilling\Sorted_Billing"
+          TopLeft="374.166646223102,139.533332363036" />
+        <NodeLayout
+          Size="128,41.6"
+          Id="Package\Load FactAppointmentBilling\Src_Billing"
+          TopLeft="387.499978827934,65.8666662086381" />
+        <NodeLayout
+          Size="112.8,41.6"
+          Id="Package\Load FactAppointmentBilling\Lookup"
+          TopLeft="298.333317033119,290.333331314392" />
+        <EdgeLayout
+          Id="Package\Load FactAppointmentBilling.Paths[Sort Output1]"
+          TopLeft="445.366646223102,181.133332363036">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-76.1333284159505,35.5333327969578"
+              Start="0,0"
+              End="-76.1333284159505,28.0333327969578">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.0599996820994" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.0599996820994"
+                    Point2="0,21.0599996820994"
+                    Point3="-4,21.0599996820994" />
+                  <mssgle:LineSegment
+                    End="-72.1333284159505,21.0599996820994" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-72.1333284159505,21.0599996820994"
+                    Point2="-76.1333284159505,21.0599996820994"
+                    Point3="-76.1333284159505,25.0599996820994" />
+                  <mssgle:LineSegment
+                    End="-76.1333284159505,28.0333327969578" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactAppointmentBilling.Paths[Sort Output]"
+          TopLeft="235.961896365895,185.466665666236">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="92.7380881079232,31.199999493758"
+              Start="0,0"
+              End="92.7380881079232,23.699999493758">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.4917070170322" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.4917070170322"
+                    Point2="0,18.4917070170322"
+                    Point3="4,18.4917070170322" />
+                  <mssgle:LineSegment
+                    End="88.7380881079232,18.4917070170322" />
+                  <mssgle:CubicBezierSegment
+                    Point1="88.7380881079232,18.4917070170322"
+                    Point2="92.7380881079232,18.4917070170322"
+                    Point3="92.7380881079232,22.4917070170322" />
+                  <mssgle:LineSegment
+                    End="92.7380881079232,23.699999493758" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactAppointmentBilling.Paths[OLE DB Source Output1]"
+          TopLeft="448.433312525518,107.466666208638">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.0666661543979"
+              Start="0,0"
+              End="0,24.5666661543979">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5666661543979" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactAppointmentBilling.Paths[OLE DB Source Output]"
+          TopLeft="239.664277031446,105.733332887358">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.1333327788778"
+              Start="0,0"
+              End="0,30.6333327788778">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.6333327788778" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactAppointmentBilling.Paths[Merge Join Output]"
+          TopLeft="351.849984086802,258.266665159994">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.0666661543978"
+              Start="0,0"
+              End="0,24.5666661543978">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5666661543978" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactAppointmentBilling\Src_Appointment">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactAppointmentBilling\Src_Billing">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactAppointmentBilling\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimPatient]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,119 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Patient.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|solutionrelative:CubeProject\\Dim Patient.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\HealthcareDW_DSV.cube||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|solutionrelative:CubeProject\\HealthcareDW_DSV.cube||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\HealthcareDW_DSV.dsv||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|solutionrelative:CubeProject\\HealthcareDW_DSV.dsv||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Doctor.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|solutionrelative:CubeProject\\Dim Doctor.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Date.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|solutionrelative:CubeProject\\Dim Date.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Medical Procedure.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{531E91C8-AA83-1433-D390-6750833B2AB7}|CubeProject\\CubeProject.dwproj|solutionrelative:CubeProject\\Dim Medical Procedure.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Dim Patient.dim [Design]",
+              "DocumentMoniker": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Patient.dim",
+              "RelativeDocumentMoniker": "CubeProject\\Dim Patient.dim",
+              "ToolTip": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Patient.dim [Design]",
+              "RelativeToolTip": "CubeProject\\Dim Patient.dim [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-05-10T19:12:10.949Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HealthcareDW_DSV.dsv [Design]",
+              "DocumentMoniker": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\HealthcareDW_DSV.dsv",
+              "RelativeDocumentMoniker": "CubeProject\\HealthcareDW_DSV.dsv",
+              "ToolTip": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\HealthcareDW_DSV.dsv [Design]",
+              "RelativeToolTip": "CubeProject\\HealthcareDW_DSV.dsv [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-05-10T14:47:26.401Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HealthcareDW_DSV.cube [Design]",
+              "DocumentMoniker": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\HealthcareDW_DSV.cube",
+              "RelativeDocumentMoniker": "CubeProject\\HealthcareDW_DSV.cube",
+              "ToolTip": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\HealthcareDW_DSV.cube [Design]",
+              "RelativeToolTip": "CubeProject\\HealthcareDW_DSV.cube [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-05-10T14:48:43.928Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Dim Doctor.dim [Design]",
+              "DocumentMoniker": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Doctor.dim",
+              "RelativeDocumentMoniker": "CubeProject\\Dim Doctor.dim",
+              "ToolTip": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Doctor.dim [Design]",
+              "RelativeToolTip": "CubeProject\\Dim Doctor.dim [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-05-10T19:06:21.206Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Dim Date.dim [Design]",
+              "DocumentMoniker": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Date.dim",
+              "RelativeDocumentMoniker": "CubeProject\\Dim Date.dim",
+              "ToolTip": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Date.dim [Design]",
+              "RelativeToolTip": "CubeProject\\Dim Date.dim [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-05-10T14:49:12.347Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dim Medical Procedure.dim [Design]",
+              "DocumentMoniker": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Medical Procedure.dim",
+              "RelativeDocumentMoniker": "CubeProject\\Dim Medical Procedure.dim",
+              "ToolTip": "C:\\SLIIT 3.2\\DWBI Assignment\\CubeProject\\CubeProject\\Dim Medical Procedure.dim [Design]",
+              "RelativeToolTip": "CubeProject\\Dim Medical Procedure.dim [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-05-10T19:14:20.404Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
